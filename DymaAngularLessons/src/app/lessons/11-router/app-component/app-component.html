@@ -1,0 +1,26 @@
+<h1 class="mb-20">Root component</h1>
+<nav class="flex gap-16 mb-20">
+    <!-- faire simplement avec href recharge la totalité des composant ce qui n'est pas le plus optimisé
+    <li>
+        <a href="/">Homepage</a>
+    </li>
+    <li>
+        <a href="/users">Users</a>
+    </li> -->
+
+    <!-- avec le tag routerLink on évite de recharger la page -->
+    <li>
+        <!-- {exact: true} : évite que le lien "/" reste actif sur toutes les routes enfants (ex: "/users" commence par "/") -->
+        <a routerLinkActive="active-item" [routerLinkActiveOptions]="{exact: true}" routerLink="/">Homepage</a>
+    </li>
+    <li>
+        <!-- {queryParams: {id:'3'}} : ajoute l'url ?id=3 à l'url de la route (ex: /users?id=3)
+            1 seul fragment possible : s'ajoute après le # dans l'url (permet de cibler une section spécifique d'une page)
+        -->
+        <a routerLinkActive="active-item" [queryParams]="{id:'3'}" fragment="frag" routerLink="/users">Users</a>
+    </li>
+    <li (click)="navigateToUsers()">
+        Faux lien ici
+    </li>
+</nav>
+<router-outlet />

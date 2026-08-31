@@ -1,0 +1,111 @@
+<div class="flex flex-row gap-16">
+    <form [formRoot]="userForm" class=" w-half mb-20">
+        <div class="flex flex-col mb-10">
+            <label for="lastname">Nom</label>
+            <input [formField]="userForm.lastname" type="text" id="lastname" />
+        </div>
+
+        <div class="flex flex-col mb-10">
+            <label for="firstname">Prénom</label>
+            <input [formField]="userForm.firstname" type="text" id="firstname" />
+            @for (error of userForm.firstname().errors(); track $index){
+            <p class="error">{{error.message}}</p>
+            }
+        </div>
+
+        <div class="flex flex-col mb-10">
+            <label for="city">Ville</label>
+            <input [formField]="userForm.address.city" type="text" id="city" />
+        </div>
+
+        <div class="flex flex-col mb-10">
+            <label for="zip">Code Postal</label>
+            <input [formField]="userForm.address.zip" type="number" id="zip" />
+        </div>
+
+        <div class="flex flex-col mb-10">
+            <label for="email">Email</label>
+            <input [formField]="userForm.email" type="text" id="email" />
+            @for (error of userForm.email().errors(); track $index){
+            <p class="error">{{error.message}}</p>
+            }
+            @if (userForm.email().pending()){
+            <p class="info">Vérification de l'email ...</p>
+            }
+        </div>
+
+        <div class="flex flex-col mb-20">
+            <label for="age">age</label>
+            <input [formField]="userForm.age" type="number" id="age" />
+            @let infoAge = userForm.age().metadata(AGE_HELPER)?.();
+            @if (infoAge) {
+            <p>{{infoAge}}</p>
+            }
+            @for (error of userForm.age().errors(); track $index){
+            <p class="error">{{error.message}}</p>
+            }
+        </div>
+
+        <div class="flex flex-col mb-20 ">
+            <div class="flex gap-12 justify-between">
+                <label>hobbies</label>
+                <button class="btn btn-primary mb-20" type="button" (click)="addHobby()">Ajouter</button>
+            </div>
+            <div class="flex flex-col gap-12">
+                @for (hobby of userForm.hobbies; track $index){
+                <div>
+                    <input type="text" [formField]="hobby.name" />
+                    @let hobbyName = hobby.name();
+                    @if (hobbyName.touched()){
+                    @for (error of hobbyName.errors(); track error){
+                    <p>{{error.message}}</p>
+                    }
+                    }
+                </div>
+                <select [formField]="hobby.level">
+                    <option value="debutant">debutant</option>
+                    <option value="avance">avance</option>
+                </select>
+                <button class="btn btn-primary mb-20" (click)="deleteHobby($index)">Supprimer</button>
+                }
+            </div>
+        </div>
+
+        @if (!userForm.password().hidden()){
+        <div class="flex flex-col mb-20">
+            <label for="password">Mot de passe</label>
+            <input [formField]="userForm.password" type="password" id="password" />
+            @for (error of userForm.password().errors(); track $index){
+            <p class="error">{{error.message}}</p>
+            }
+        </div>
+        <div class="flex flex-col mb-20">
+            <label for="passwordconfirm">Confirmer Mot de passe</label>
+            <input [formField]="userForm.passwordconfirm" type="password" id="passwordconfirm" />
+            @for (error of userForm.passwordconfirm().errors(); track $index){
+            <p class="error">{{error.message}}</p>
+            }
+        </div>
+        }
+
+        @for (error of userForm().errors(); track $index){
+        <p class="error">{{error.message}}</p> }
+
+        <div class="flex justify-between">
+            <button class="btn btn-primary" type="button" (click)="hidePassword()">
+                @if (hidePasswordValue() === true){
+                Afficher MDP
+                } @else {
+                Cacher MDP
+                }
+            </button>
+            <button class="btn btn-primary">Sauvegarder</button>
+        </div>
+    </form>
+
+
+    <pre class=" w-half">{{ userModel() | json }}</pre>
+    <div>
+        <button class="btn btn-primary" (click)="submit()">Sauvegarder Hors Form</button>
+    </div>
+</div>

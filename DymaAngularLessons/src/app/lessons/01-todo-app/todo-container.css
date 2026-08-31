@@ -1,0 +1,4 @@
+/* TodoContainer styles */
+:host {
+    padding: 32px;
+}

@@ -1,0 +1,26 @@
+<h1>{{ password | hide: 4}}</h1>
+<br>
+<!-- Démonstration d'un pipe impur avec mutation de tableau -->
+<h2>Fruits : {{ fruits | impureFilter }}</h2>
+<button (click)="addFruit()">Ajouter un fruit (.push)</button>
+<br><br>
+<h1>{{ name | uppercase }}</h1>
+<h1>{{ name | uppercase | lowercase }}</h1>
+<h1>{{ name | titlecase }}</h1>
+<br>
+<h1>{{ result }}</h1>
+<h1>{{ result | number: "1.0-0" }}</h1>
+<h1>{{ result | number: "1.2-2" }}</h1>
+<h1>{{ result | number: "3.2-2" }}</h1>
+<br>
+<h1>{{ user }}</h1>
+<h1>{{ user | json}}</h1>
+<br>
+<h1>{{ price }}</h1>
+<h1>{{ price | currency }}</h1>
+<h1>{{ price | currency: "EUR" }}</h1>
+<br>
+<h1>{{ today }}</h1>
+<h1>{{ today | date }}</h1>
+<h1>{{ today | date: 'short' }}</h1>
+<h1>{{ today | date: 'EEEE d MMMM yy' }}</h1>

@@ -1,0 +1,13 @@
+<hr />
+<app-todo-filter [(filter)]="filter" />
+<hr />
+<p class="text-count">Nombre de todo : {{ nbFilteredTodosList() }}</p>
+<hr />
+<ul class="flex flex-col gap-12">
+  @for (todo of filteredTodoList(); track todo._id) {
+  <app-todo (selectTodo)="selectTodo.emit($event)" (updateTodo)="updateTodo.emit($event)"
+    (deleteTodo)="deleteTodo.emit($event)" [todo]="todo" />
+  } @empty {
+  <li class="card">Aucune todo pour le moment</li>
+  }
+</ul>

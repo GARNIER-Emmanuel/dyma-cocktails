@@ -1,0 +1,8 @@
+<h2>Users Page</h2>
+<ul>
+    @for (user of users; track user.id){
+    <li routerLinkActive="active-item" [routerLink]="[user.id, user.age]">{{user.name}}</li>
+    }
+</ul>
+<strong>Resolver answer : {{answer()}}</strong>
+<router-outlet />

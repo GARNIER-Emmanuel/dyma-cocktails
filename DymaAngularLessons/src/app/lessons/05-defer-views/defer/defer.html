@@ -1,0 +1,29 @@
+<p>
+  Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis placeat
+  similique nostrum! Autem veniam dolorem dicta adipisci laboriosam inventore,
+  amet, rem nesciunt enim temporibus beatae modi facere est, itaque eum.
+</p>
+<!-- Charge le composant <app-a /> de manière paresseuse (lazy loading) lorsqu'il entre dans le viewport -->
+@defer (on viewport) {
+<app-a />
+}
+<!-- Affiché en attendant que le chargement se déclenche (minimum 1s pour éviter le clignotement) -->
+@placeholder (minimum 1s) {
+<h1>placeholder</h1>
+}
+
+
+
+<!-- <h1>Page pour @Defer</h1>
+Charge le composant lourd à la demande (lazy loading automatique)
+@defer {
+  <app-a />
+}
+ Affiché en premier. (minimum 1s) évite le clignotement trop rapide
+@placeholder (minimum 1s) {
+  <h1>placeholder</h1>
+}
+ Spinner/Loader. (after 200ms) s'affiche seulement si le chargement prend + de 200ms 
+@loading (after 200ms) {
+  <h1>loading</h1>
+} -->

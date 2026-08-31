@@ -1,0 +1,14 @@
+<div class="flex-auto">
+    <a routerLink="/"> <strong>JWT</strong> </a>
+</div>
+<ul class="flex gap-12">
+    @if (isLoggedin()){
+    <li><a routerLink="/profile" routerLinkActive="text-primary">Profil</a></li>
+    <li><span (click)="logout()" routerLinkActive="text-primary">Déconnexion</span></li>
+
+    }@else if (isLoggedin() === false) {
+    <li><a routerLink="/signup" routerLinkActive="text-primary">Inscription</a></li>
+    <li><a routerLink="/signin" routerLinkActive="text-primary">Connexion</a></li>
+
+    }
+</ul>

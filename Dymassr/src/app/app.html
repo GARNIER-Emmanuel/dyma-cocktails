@@ -1,0 +1,50 @@
+<h1 #test>Application</h1>
+
+<button routerLink="/">A</button>
+<button routerLink="/b">B</button>
+
+<router-outlet />
+
+<!-- ==================================================================== -->
+<!-- 1. OPTIMISATION D'IMAGE : NgOptimizedImage (`ngSrc`)                -->
+<!-- ==================================================================== -->
+<!--
+  Attributs clés :
+  • ngSrc    : URL source (active lazy-loading, preconnect/preload & srcset auto).
+  • width    : Largeur intrinsèque en px (évite les sauts de page / CLS).
+  • height   : Hauteur intrinsèque en px (évite les sauts de page / CLS).
+  • priority : Force le préchargement immédiat pour l'image LCP (au-dessus du pli).
+
+  Exemple :
+  <img class="img" ngSrc="/assets/img.jpg" width="1200" height="800" alt="Image" priority>
+-->
+
+
+<!-- ==================================================================== -->
+<!-- 2. HYDRATATION & HYDRATATION INCRÉMENTALE                            -->
+<!-- ==================================================================== -->
+<!--
+  🔹 Qu'est-ce que l'hydratation ?
+     Attachement de la logique JS (events, signaux, lifecycle) sur le HTML
+     statique déjà rendu par le serveur (SSR). Le DOM n'est pas recréé.
+
+  🔹 Hydratation incrémentale (@defer avec trigger `hydrate`) :
+     Hydrate les composants à la demande plutôt que toute la page d'un coup.
+     (Nécessite `withIncrementalHydration()` dans `provideClientHydration()`).
+
+  🔹 Triggers disponibles :
+     • (hydrate on idle)        → Quand le CPU du navigateur est libre (défaut).
+     • (hydrate on viewport)    → Dès que l'élément devient visible à l'écran.
+     • (hydrate on interaction) → Au premier clic, focus ou saisie.
+     • (hydrate on hover)       → Au survol de la souris.
+     • (hydrate on timer(2s))   → Après un compte à rebours.
+     • (hydrate when condition) → Quand un signal/booléen passe à `true`.
+     • (hydrate never)          → Rendu SSR pur, 0 JS côté client (HTML statique).
+
+  Exemple :
+  @defer (hydrate on idle) {
+    <app-a />
+  } @placeholder {
+    <h1>PLACEHOLDER</h1>
+  }
+-->

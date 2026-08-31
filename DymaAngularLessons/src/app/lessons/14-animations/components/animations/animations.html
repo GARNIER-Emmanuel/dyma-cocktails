@@ -1,0 +1,14 @@
+<div class="flex items-center justify-content-center gap-16 mb-20">
+    <button class="btn btn-primary" (click)="addItem()">show</button>
+    <button class="btn " (click)="toggleHide()">hide</button>
+</div>
+@if (show()){
+<input (animate.enter)="animateEnterFn($event)" (animate.leave)="animateLeaveFn($event)" [animate.enter]="['squarein']"
+    animate.leave="squareout" class="square">
+}
+<h1 #el>Total : {{users().length}}</h1>
+<ul>
+    @for (user of users(); track $index){
+    <li animate.enter="squarein" [style]="'--index:' + ($index < initialCount ? $index : 0)"> {{user}}</li>
+    }
+</ul>

@@ -1,0 +1,9 @@
+<div class="py-6">
+  <input #myinput type="text" />
+  <button class="btn btn-primary" (click)="addFruit()">Add</button>
+  <ul>
+    @for (fruit of fruits(); track $index) {
+      <li #li>{{ fruit }}</li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,38 @@
+<h1 i18n>Bonjour tout le monde</h1>
+<input type="text" placeholder="chercher" i18n-placeholder />
+<h2>{{getTitle()}}</h2>
+<!-- Le DatePipe formate automatiquement la date selon la locale active (token LOCALE_ID) -->
+<h3>{{ today | date :'long'}}</h3>
+
+<div>
+  <button i18n (click)="apple.set(apple() +1)">
+    Ajouter une pomme
+  </button>
+
+  <button i18n (click)="apple.set(0)">
+    remettre a zero
+  </button>
+</div>
+
+<p>
+  {apple(), plural, =0 {aucune pomme} =1{une pomme} other{
+  {{ apple() }} pommes}}
+</p>
+
+<div>
+  <button i18n (click)="gender.set('male')">
+    homme
+  </button>
+
+  <button i18n (click)="gender.set('female')">
+    femme
+  </button>
+
+  <button i18n (click)="gender.set('other')">
+    autre
+  </button>
+</div>
+
+<p>
+  { gender(), select, male {homme} female {femme} other {autre}}
+</p>

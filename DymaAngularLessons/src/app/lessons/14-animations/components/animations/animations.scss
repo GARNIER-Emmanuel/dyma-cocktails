@@ -1,0 +1,50 @@
+:host {
+    display: flex;
+    flex-direction: column;
+}
+
+.square {
+    width: 200px;
+    height: 200px;
+    background-color: red
+}
+
+.squarein {
+    animation: fadeIn 1s;
+    animation-delay: calc(1s * var(--index, 0));
+    opacity: 0;
+}
+
+.squareout {
+    animation: fadeOut 1s;
+}
+
+.greenIn {
+    animation: greenIn 100ms;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-15px)
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(15px)
+    }
+}
+
+@keyframes greenIn {
+    50% {
+        color: green;
+        font-size: 30px;
+
+    }
+}

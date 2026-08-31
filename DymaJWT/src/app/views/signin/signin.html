@@ -1,0 +1,24 @@
+<form [formRoot]="authForm" class="card">
+    <h2 class="mb-20">Connexion</h2>
+    <div class="flex flex-col mb-20">
+        <label for="email">Email</label>
+        <input [formField]="authForm.email" type="text" id="email" placeholder="email@exemple.com" />
+        @let email = authForm.email();
+        @if (email.touched()){
+        @for (error of email.errors(); track error){
+        <p class="error">{{error.message}}</p>
+        }
+        }
+    </div>
+    <div class="flex flex-col  mb-20">
+        <label for="password">Mot de passe</label>
+        <input [formField]="authForm.password" type="text" id="password" placeholder="Mot de passe" />
+        @let password = authForm.password();
+        @if (password.touched()){
+        @for (error of password.errors(); track error){
+        <p class="error">{{error.message}}</p>
+        }
+        }
+    </div>
+    <button class="btn btn-primary">Se connecter</button>
+</form>

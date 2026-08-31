@@ -1,0 +1,6 @@
+@let t = todo();
+<li (click)="selectTodo.emit(t._id)" class="card flex items-center justify-between cursor-pointer">
+  <p [class.line-through]="t.done">{{ t.name }}</p>
+  <button (click)="deleteTodo.emit(t._id)">supprimer</button>
+  <input (click)="toggleTodo()" type="checkbox" [checked]="t.done" />
+</li>

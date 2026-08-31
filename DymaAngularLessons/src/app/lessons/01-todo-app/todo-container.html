@@ -1,0 +1,10 @@
+<div class="container flex flex-col">
+  <app-todo-form (addTodo)="addTodo($event)" />
+  @if (todosIsLoading();) {
+  <h2>Chargement des données...</h2>
+  } @else {
+  <app-todos-list (selectTodo)="selectTodo($event)" (updateTodo)="updateTodo($event)" (deleteTodo)="deleteTodo($event)"
+    [todosList]="todosList()" />
+  <pre>{{ selectedTodo() | json }}</pre>
+  }
+</div>

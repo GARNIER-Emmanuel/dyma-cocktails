@@ -1,0 +1,146 @@
+/* Container styles */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Flexbox container */
+.flex {
+  display: flex;
+}
+
+/* Column-oriented flexbox */
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+/* Center items horizontally */
+.items-center {
+  align-items: center;
+}
+
+/* Justify content space-between */
+.justify-between {
+  justify-content: space-between;
+}
+
+/* Flex grow */
+.flex-1 {
+  flex: 1;
+}
+
+/* Set gap between elements */
+.gap-12 {
+  gap: 12px;
+}
+
+/* Set gap between elements */
+.gap-16 {
+  gap: 16px;
+}
+
+/* Pointer cursor on hover */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Strikethrough text */
+.line-through {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* Input styles */
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 16px;
+  outline: none;
+  color: #333;
+
+  &:focus {
+    border-color: #009944;
+  }
+
+  &::placeholder {
+    color: #999;
+  }
+}
+
+.input-search {
+  max-width: 220px;
+}
+
+/* Basic button styles */
+.btn {
+  padding: 10px 24px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Primary button styles */
+.btn-primary {
+  background-color: #009944;
+  color: white;
+}
+
+/* Card styles */
+.card {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 18px 20px;
+  background-color: #fff;
+  font-size: 18px;
+  color: #333;
+}
+
+/* Padding on top and bottom */
+.py-6 {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+/* Text count style */
+.text-count {
+  font-size: 18px;
+  color: #333;
+  font-weight: 400;
+}
+
+.line-through {
+  text-decoration: none;
+  opacity: 0.5;
+  /* ou color: #888; */
+}
+
+.mb-10 {
+  margin-bottom: 10px;
+}
+
+.mb-20 {
+  margin-bottom: 20px;
+}
+
+.active-item {
+  background-color: rgb(200, 0, 255);
+  color: white;
+  border-radius: 6px;
+}
+
+.w-half {
+  width: 50%;
+}
